@@ -30,9 +30,17 @@
 
 ### 开发板支持矩阵
 
+- 更新 CanMV K230 的 Linux + RT-Smart SDK 中英文测试报告，并新增 RT-Smart Only SDK 中英文测试报告。[PR #415](https://github.com/ruyisdk/support-matrix/pull/415)
+- 更新 Banana Pi BPI-F3 的 Armbian 26.11.3 Noble、openKylin 2.0-SP2、openEuler 25.09 中英文测试报告。[PR #416](https://github.com/ruyisdk/support-matrix/pull/416)、[PR #417](https://github.com/ruyisdk/support-matrix/pull/417)
 
 ### 开发板示例仓库
 
+- 新增 Milk-V Jupiter2 的 YOLOv8 目标检测中文示例。[PR #59](https://github.com/ruyisdk/board-docs/pull/59)
+- 新增 SpacemiT K3 Pico-ITX 的 ResNet50 图片分类、Silero VAD 语音活动检测、OpenBLAS SGEMM 矩阵运算及 SpineRuntime 多核任务执行中文示例。[PR #61](https://github.com/ruyisdk/board-docs/pull/61)
+- 新增 HiFive Premier P550 的 ResNet50 CPU 推理中文示例。[PR #62](https://github.com/ruyisdk/board-docs/pull/62)
+- 将教程中的 Ruyi 安装链接统一改为最新稳定版固定下载地址，移除月度自动升版流程。[PR #60](https://github.com/ruyisdk/board-docs/pull/60)
+- 开发板文档前端开放 SpacemiT K3 CoM260 Kit 的 ROS 2 第 20 至 23 章课程入口，并完善实验入口和章节内跳转。[PR #20](https://github.com/DuoQilai/board-docs-frontend/pull/20)、[课程同步](https://github.com/DuoQilai/board-docs-frontend/commit/66b7900128889d1acb63e923222709cf42efba6d)
+- 开发板示例页补充嵌入式浏览器右键菜单事件转发，支持传递选中文本。[PR #21](https://github.com/DuoQilai/board-docs-frontend/pull/21)
 
 ### 官网&文档
 
