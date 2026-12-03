@@ -9,6 +9,21 @@
 
 ### 包管理器
 
+由于 RuyiSDK 发版周期调整，RuyiSDK 包管理器的 0.56.0 版本预期将在 12 月底正式发布。欢迎下载 RuyiSDK 包管理器当前最新版本 0.55.0 试用。
+
+RuyiSDK 包管理器 0.55.0 的更新主要包含了以下内容：
+
+* 对格式错误的软件源（如有些插件或软件包正在调试中等情况下）更加宽容，不要崩溃。
+* 根据 XDG 基础目录规范，正确无视了使用相对路径的相应配置。
+* 在 `ruyi repo get` 中暴露 `repo.disabled` 配置项。
+* 更新了下载失败的排查指南文案，加入了服务器问题与终端网络环境等因素。
+* 工程化迭代：
+  * 更新了依赖版本。
+  * 现已官方支持 Python 3.15 运行环境。
+
+RuyiSDK 团队仍在常态化维护 RuyiSDK 软件源。如您已有 RuyiSDK 包管理器了，您可通过 `ruyi update` 获取近两周的更新：我们保证这些内容兼容 RuyiSDK 包管理器的近 3 个正式版本。
+
+欢迎试用或来上游围观；您的需求是我们迭代开发的目标和动力。
 
 ### RuyiSDK IDE
 
@@ -28,6 +43,22 @@
 
 ### packages-index 资源更新
 
+本次 RuyiSDK 软件源的更新主要包含了以下内容：
+
+* 新增软件包：
+  * `source/cyber-energy-demo`: RVSC 2026 上 RuyiSDK 展位展示的“芯动挑战”演示源码。您可参考[这篇论坛帖子](https://ruyisdk.cn/t/topic/2955)部署。
+* 更新软件包：
+  * `board-image/bianbu-desktop-lite-uefi-spacemit-k1*`: 更新到了 2.3.5。
+  * `board-image/zhihe-*`: 更新到了 2.9.0。
+  * `board-image/bianbu-*-k3-*`: 更新到了 4.0.8。
+  * `board-image/armbian-starfive-visionfive2-minimal`: 移除了上游不再提供的版本 26.11.0-trunk.19。
+  * `board-image/armbian-orangepi-rv2-minimal`: 移除了上游不再提供的版本 26.11.0-trunk.19。
+  * `board-image/armbian-spacemit-musepipro-minimal`: 更新到了 26.11.0-trunk.154。
+  * `board-image/armbian-starfive-visionfive2-minimal`: 更新到了 26.11.0-trunk.137。
+  * `board-image/armbian-orangepi-rv2-minimal`: 更新到了 26.11.0-trunk.137。
+
+您也可以亲自参与
+RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查看、修改我们的[部分打包脚本](https://github.com/ruyisdk/ruyici)与[软件源仓库](https://github.com/ruyisdk/packages-index)。今后，按照本年度的开发计划，我们也将支持有权的第三方贡献者通过程序化的方式上传软件包、系统镜像等分发文件，以便利打包工作。
 
 ### 开发板支持矩阵
 
@@ -56,7 +87,40 @@
 
 ### 基础C库
 
+- GLIBC:
+  - 移植了 tgamma, tgammaf, acoshf, acospif  至现有的 glibc libmvec 框架。
+- newlib:
+  - 移植了 cbrtf, erf, erfc, erfcf, erff, tgamma, tgammaf 至现有的 newlib 向量数学框架。
+
 ### GCC
+
+- 完成5项上游提交。优化Zbkb、Zbkc扩展的指令生成，其中CRC64优化在K1实机特定微基准中减少83.1%的执行周期。
+  https://github.com/gcc-mirror/gcc/commit/2d5b266733b5bd4157a4be05868ce1f070458e20
+
+- 完善RISC-V ISA扩展兼容性检查，解决Zclsd与Zcf扩展冲突问题，提高编译器架构配置的正确性。
+  https://github.com/gcc-mirror/gcc/commit/f448da768744c423118fd46a5fbcd580d362139c
+
+### Binutils
+
+- 完成8项上游提交。其中Zcmt表跳转链接器松弛优化正式进入Binutils主线，实现基于跳转表的代码尺寸优化，推动研究成果上游落地。
+  https://github.com/gnutools/binutils-gdb/commit/99c18f8bb1daec80197d31288b0898d1faf890a9
+
+- 完善RISC-V标准Profiles支持，新增RVA20S64、RVA22S64，并更新RVA23S64、RVB23S64的特权扩展依赖关系。
+  https://github.com/gnutools/binutils-gdb/commit/c876d9f45414d5ba01a615e306c41abdbb64b483
+  https://github.com/gnutools/binutils-gdb/commit/3bcc359a28e67919b5ee598ce44a6a0d5cfce7ca
+
+- 完成Svukte 1.0扩展支持。
+  https://github.com/gnutools/binutils-gdb/commit/1b4acca9ab1bd00f73e81252510cab503fae0cac
+
+### 生态建设（RISE CI）
+
+- 完成3个CI核心仓库的6项PR合入，建立RISC-V上游补丁自动发现、隔离环境测试及Patchwork结果反馈机制。
+  https://github.com/riseproject-dev/gcc-precommit-ci/pull/4
+
+- 完善Precommit与Postcommit回归检测机制，基于DejaGnu原始测试结果进行基线配对比较，提高回归识别准确性，减少测试误报。
+  https://github.com/riseproject-dev/gcc-precommit-ci/pull/29
+  https://github.com/riseproject-dev/gcc-postcommit-ci/pull/321
+  https://github.com/riseproject-dev/riscv-gnu-toolchain-ci/pull/5
 
 ### LLVM
 
@@ -115,6 +179,27 @@
 [RISC-V] 为 pause 指令发射 Zihintpause 提示 [CL8848554](https://chromium-review.googlesource.com/c/8848554)
 
 ### OpenJDK
+
+本期审阅并合入的JDK主线PR链接:
+
+- https://github.com/openjdk/jdk/pull/32746 (8391943: RISC-V: Use Zba add.uw for additions with zero-extended 32-bit values)
+- https://github.com/openjdk/jdk/pull/32833 (8392205: RISC-V: Small refactoring for C1 volatile load handling)
+- https://github.com/openjdk/jdk/pull/32856 (8392321: RISC-V: Enable Zabha extension)
+- https://github.com/openjdk/jdk/pull/32900 (8392467: RISC-V: Enable several extensions in Xuantie vendor at product mode)
+- https://github.com/openjdk/jdk/pull/32893 (8389895: RISC-V: Fuse LoadN with DecodeN to eliminate redundant register moves)
+- https://github.com/openjdk/jdk/pull/32916 (8392529: Take into account trampoline stub size and its relocations on RISC-V)
+- https://github.com/openjdk/jdk/pull/32874 (8392388: RISC-V: Optimize ADC instructions in BigInteger multiplication)
+- https://github.com/openjdk/jdk/pull/32974 (8392749: RISC-V: Correct misleading macro parameter names)
+- https://github.com/openjdk/jdk/pull/32876 (8392740: RISC-V: Rename MacroAssembler::shadd to shift_left_add with optional scratch register)
+- https://github.com/openjdk/jdk/pull/32775 (8392016: RISC-V: Add Zawrs-assisted retry for contended monitor acquisition)
+- https://github.com/openjdk/jdk/pull/33008 (8392845: RISC-V: Fix unaligned instruction access in MacroAssembler::is_srli_at)
+- https://github.com/openjdk/jdk/pull/33029 (8392927: RISC-V: explicitly narrow unsigned subword types in extract_v)
+
+本阶段围绕 OpenJDK RISC-V 平台的性能优化、指令扩展支持与稳定性提升，推进了 12 项 PR 相关工作：
+- 性能方面，利用 Zba 指令优化零扩展整数加法，融合压缩对象指针加载与解码以消除冗余寄存器移动，精简BigInteger 乘法中的进位处理，
+  并引入 Zawrs 辅助的竞争锁获取重试，减少进入运行时慢路径的开销；平台支持方面，启用 Zabha 扩展，完善玄铁平台多项指令扩展在 product 模式下的支持；
+- 正确性方面，修正调用跳板桩大小及重定位数量估算，为 AOT 代码生成提供准确的空间预算，修复压缩指令场景下的非对齐指令访问，以及
+  向量元素提取中无符号窄类型的结果处理；同时重构 C1 volatile 加载逻辑，规范汇编宏参数命名并简化移位加法接口，提升代码可维护性与跨架构实现一致性。
 
 ### Go
 
