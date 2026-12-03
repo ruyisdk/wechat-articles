@@ -45,6 +45,11 @@
 
 ### 官网&文档
 
+- 官网新增两个网页版镜像刷写工具，目前暂时处于内部测试完善阶段，还未正式上线，欢迎大家试用并给与反馈和建议：
+  - https://ruyisdk.org/tryruyi/device/
+  - https://ruyisdk.org/tryruyi/imager/
+- 包管理器和 VS Code 插件使用文档进行了更新，详见 [PR #154](https://github.com/ruyisdk/docs/pull/154) 和 [PR #157](https://github.com/ruyisdk/docs/pull/157) 。内容暂时还未更新到官网，待其它模块文档更新完成后将统一更新。
+- RuyiSDK 使用分享：[使用 RuyiSDK IDE 在 CyberCAM 部署手势识别小游戏"芯动挑战"](https://ruyisdk.cn/t/topic/2955)
 
 ## 基础组件
 
