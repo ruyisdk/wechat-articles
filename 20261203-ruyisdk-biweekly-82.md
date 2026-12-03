@@ -61,6 +61,19 @@
 
 ### Go
 
+Go 1.28 特性冻结，本期除bug修复外，特性变更和性能优化类CL均需等到1.28发布
+
+本期提出的主线CL:
+
+- 867801: cmd/compile: optimize float32 copysign on riscv64 | https://go-review.googlesource.com/c/go/+/867801 优化 riscv64 float32 copysign 性能
+- 868621: cmd/compile: optimize float min/max by zfa on riscv64 | https://go-review.googlesource.com/c/go/+/868621 优化 riscv64 min/max 函数性能
+- 866346: cmd/compile: optimize float32 rounding on riscv64 | https://go-review.googlesource.com/c/go/+/866346 优化 riscv64 float32 取整性能
+
+本期审阅的主线CL:
+- 868341: cmd/compile: use Zfa FROUND.D for math rounding intrinsic on riscv64 | https://go-review.googlesource.com/c/go/+/868341 使用 zfa 优化 math float64 取整
+- 851245: cmd/internal/obj/riscv: use FLIS/FLID for float constants on rva23u64 | https://go-review.googlesource.com/c/go/+/851245 使用 flis/flid 优化浮点加载
+- 769960: hash/crc32: add crc32 assembly support for riscv64 | https://go-review.googlesource.com/c/go/+/769960 优化 riscv64 crc32 性能【合入】
+- 862822: math: add assembly func archLog for riscv64 | https://go-review.googlesource.com/c/go/+/862822 优化 riscv64 archLog 性能【合入】
 ### QEMU
 
 
