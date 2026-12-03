@@ -58,6 +58,34 @@
 
 ### GCC
 
+- 完成5项上游提交。优化Zbkb、Zbkc扩展的指令生成，其中CRC64优化在K1实机特定微基准中减少83.1%的执行周期。
+  https://github.com/gcc-mirror/gcc/commit/2d5b266733b5bd4157a4be05868ce1f070458e20
+
+- 完善RISC-V ISA扩展兼容性检查，解决Zclsd与Zcf扩展冲突问题，提高编译器架构配置的正确性。
+  https://github.com/gcc-mirror/gcc/commit/f448da768744c423118fd46a5fbcd580d362139c
+
+### Binutils
+
+- 完成8项上游提交。其中Zcmt表跳转链接器松弛优化正式进入Binutils主线，实现基于跳转表的代码尺寸优化，推动研究成果上游落地。
+  https://github.com/gnutools/binutils-gdb/commit/99c18f8bb1daec80197d31288b0898d1faf890a9
+
+- 完善RISC-V标准Profiles支持，新增RVA20S64、RVA22S64，并更新RVA23S64、RVB23S64的特权扩展依赖关系。
+  https://github.com/gnutools/binutils-gdb/commit/c876d9f45414d5ba01a615e306c41abdbb64b483
+  https://github.com/gnutools/binutils-gdb/commit/3bcc359a28e67919b5ee598ce44a6a0d5cfce7ca
+
+- 完成Svukte 1.0扩展支持。
+  https://github.com/gnutools/binutils-gdb/commit/1b4acca9ab1bd00f73e81252510cab503fae0cac
+
+### 生态建设（RISE CI）
+
+- 完成3个CI核心仓库的6项PR合入，建立RISC-V上游补丁自动发现、隔离环境测试及Patchwork结果反馈机制。
+  https://github.com/riseproject-dev/gcc-precommit-ci/pull/4
+
+- 完善Precommit与Postcommit回归检测机制，基于DejaGnu原始测试结果进行基线配对比较，提高回归识别准确性，减少测试误报。
+  https://github.com/riseproject-dev/gcc-precommit-ci/pull/29
+  https://github.com/riseproject-dev/gcc-postcommit-ci/pull/321
+  https://github.com/riseproject-dev/riscv-gnu-toolchain-ci/pull/5
+
 ### LLVM
 
 ### V8
