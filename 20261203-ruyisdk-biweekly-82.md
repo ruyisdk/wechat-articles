@@ -124,6 +124,36 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 
 ### LLVM
 
+#### P 扩展 intrinsics 覆盖率与验证
+
+P 扩展 intrinsics 支持已全部提交至 llvm-project。本期基于 P 扩展草案 v0.6，对 LLVM/Clang 进行了 API 覆盖率、正确性和动态指令数测试。
+
+使用 [riscv-p-spec 官方脚本](https://github.com/riscv/riscv-p-spec/tree/b17cc358029412b7ad17e6e65b8efe8caf797903/intrinsic-utils)生成 API 编译测试，RV64 的 991 项全部通过，覆盖 79 项标量 intrinsics、830 项打包 intrinsics 和 82 项类型重解释接口。RV32 排除 20 项 RV64 专用接口后，971 项测试全部通过，两种架构的 API 编译测试通过率均为 100%。
+
+![P 扩展 intrinsic API 编译测试覆盖率，RV64 为 991/991，RV32 为 971/971。](images/biweekly-82/llvm-p-intrinsic-coverage.png)
+
+在 [RVP-Example 示例](https://github.com/pz9115/RVP-Example)中，图像 SAD 通过 82,640 个正确性用例，289 个候选位置的搜索代价均与独立参考实现一致。Q15 DSP 通过 110,597 个正确性用例，点积及 FIR 滤波结果均与独立参考实现一致。
+
+以下对比采用 LLVM 主线 Clang，在允许硬件处理非对齐访存的配置下，使用 QEMU 统计每次内核调用执行的访客指令数。图像 SAD 在 RV32/RV64 的 `-O2`、`-O3`、`-Os` 配置下，相比标量 C 减少约 76%–81% 的动态指令。
+
+![图像 SAD 的 QEMU 动态指令数对比，P intrinsics 在六种架构与优化级别组合下减少约 76%–81% 的指令。](images/biweekly-82/llvm-p-image-sad-instructions.png)
+
+Q15 点积与 FIR 在 `-O3` 下减少约 70%–78% 的动态指令。其中，RV64 点积由 7,173 条降至 1,551 条，FIR 由 15,375 条降至 4,323 条。这些数据衡量指令数降幅，不代表执行周期或实机加速比。
+
+![Q15 点积与 FIR 的 QEMU 动态指令数对比，RV32/RV64 在 -O3 下减少约 70%–78% 的指令。](images/biweekly-82/llvm-p-q15-dsp-instructions.png)
+
+#### 本期合入 PR
+
+- [RISCV] Add Codegen support for ACLIC
+  https://github.com/llvm/llvm-project/pull/238325
+  新增 ACLIC 快速中断扩展的代码生成支持，支持 `preemptible` 和 `push-pop` 两种中断处理形式。已合并
+- [DAG] Use the alignment of actual stored type
+  https://github.com/llvm/llvm-project/pull/244632
+  修正 `INSERT_VECTOR_ELT` 经栈展开时的对齐计算，按隐式截断后实际存储的类型确定对齐，避免使用原操作数类型造成错误。已合并
+- [RISCV] Avoid pairing QCI interrupt hardware-saved registers
+  https://github.com/llvm/llvm-project/pull/246249
+  在 Zilsd 被调用者保存寄存器合并中，跳过 QCI 中断由硬件保存的寄存器，避免寄存器配对破坏固定栈槽识别并产生冗余保存与恢复。已合并
+
 ### V8
 1. 本期亮点：
 通过将常量装载移位和超范围偏移调整改写为 c.slli/c.lui/c.add 等 2 字节压缩指令，使内置静态库体积从2.57MB降至2.38MB，减少约 0.19 MB（约 7.5%）减少 192,688 字节（约 7.5%）。
