@@ -87,6 +87,11 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 
 ### 基础C库
 
+- GLIBC:
+  - 移植了 tgamma, tgammaf, acoshf, acospif  至现有的 glibc libmvec 框架。
+- newlib:
+  - 移植了 cbrtf, erf, erfc, erfcf, erff, tgamma, tgammaf 至现有的 newlib 向量数学框架。
+
 ### GCC
 
 - 完成5项上游提交。优化Zbkb、Zbkc扩展的指令生成，其中CRC64优化在K1实机特定微基准中减少83.1%的执行周期。
