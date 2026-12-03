@@ -180,6 +180,27 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 
 ### OpenJDK
 
+本期审阅并合入的JDK主线PR链接:
+
+- https://github.com/openjdk/jdk/pull/32746 (8391943: RISC-V: Use Zba add.uw for additions with zero-extended 32-bit values)
+- https://github.com/openjdk/jdk/pull/32833 (8392205: RISC-V: Small refactoring for C1 volatile load handling)
+- https://github.com/openjdk/jdk/pull/32856 (8392321: RISC-V: Enable Zabha extension)
+- https://github.com/openjdk/jdk/pull/32900 (8392467: RISC-V: Enable several extensions in Xuantie vendor at product mode)
+- https://github.com/openjdk/jdk/pull/32893 (8389895: RISC-V: Fuse LoadN with DecodeN to eliminate redundant register moves)
+- https://github.com/openjdk/jdk/pull/32916 (8392529: Take into account trampoline stub size and its relocations on RISC-V)
+- https://github.com/openjdk/jdk/pull/32874 (8392388: RISC-V: Optimize ADC instructions in BigInteger multiplication)
+- https://github.com/openjdk/jdk/pull/32974 (8392749: RISC-V: Correct misleading macro parameter names)
+- https://github.com/openjdk/jdk/pull/32876 (8392740: RISC-V: Rename MacroAssembler::shadd to shift_left_add with optional scratch register)
+- https://github.com/openjdk/jdk/pull/32775 (8392016: RISC-V: Add Zawrs-assisted retry for contended monitor acquisition)
+- https://github.com/openjdk/jdk/pull/33008 (8392845: RISC-V: Fix unaligned instruction access in MacroAssembler::is_srli_at)
+- https://github.com/openjdk/jdk/pull/33029 (8392927: RISC-V: explicitly narrow unsigned subword types in extract_v)
+
+本阶段围绕 OpenJDK RISC-V 平台的性能优化、指令扩展支持与稳定性提升，推进了 12 项 PR 相关工作：
+- 性能方面，利用 Zba 指令优化零扩展整数加法，融合压缩对象指针加载与解码以消除冗余寄存器移动，精简BigInteger 乘法中的进位处理，
+  并引入 Zawrs 辅助的竞争锁获取重试，减少进入运行时慢路径的开销；平台支持方面，启用 Zabha 扩展，完善玄铁平台多项指令扩展在 product 模式下的支持；
+- 正确性方面，修正调用跳板桩大小及重定位数量估算，为 AOT 代码生成提供准确的空间预算，修复压缩指令场景下的非对齐指令访问，以及
+  向量元素提取中无符号窄类型的结果处理；同时重构 C1 volatile 加载逻辑，规范汇编宏参数命名并简化移位加法接口，提升代码可维护性与跨架构实现一致性。
+
 ### Go
 
 Go 1.28 特性冻结，本期除bug修复外，特性变更和性能优化类CL均需等到1.28发布
