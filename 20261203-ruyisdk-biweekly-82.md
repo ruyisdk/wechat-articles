@@ -56,6 +56,58 @@
 ### LLVM
 
 ### V8
+1. 本期亮点：
+通过将常量装载移位和超范围偏移调整改写为 c.slli/c.lui/c.add 等 2 字节压缩指令，使内置静态库体积从2.57MB降至2.38MB，减少约 0.19 MB（约 7.5%）减少 192,688 字节（约 7.5%）。
+
+2. 本期提交并合入的patch：
+
+（1）[riscv] Fix zero-extension of spilled Word32 values
+[RISC-V] 修复溢出 Word32 值的零扩展 [CL8824064](https://chromium-review.googlesource.com/c/8824064)
+
+（2）[riscv] Use FP scratch register for move cycles
+[RISC-V] 使用 FP 暂存寄存器处理 move 循环 [CL8835150](https://chromium-review.googlesource.com/c/8835150)
+
+（3）[riscv][wasm] Account for Liftoff frame setup cost in tier-up budget
+[RISC-V][Wasm] 在分层优化预算中计入 Liftoff 帧建立开销 [CL8855860](https://chromium-review.googlesource.com/c/8855860)
+
+（4）[riscv][baseline][maglev] Move interrupt budget reduction to function entry
+[RISC-V][Baseline][Maglev] 将中断预算扣减移至函数入口 [CL8855802](https://chromium-review.googlesource.com/c/8855802)
+
+（5）[riscv][sandbox][wasm] Decompress tagged parameters
+[RISC-V][Sandbox][Wasm] 解压带标签参数 [CL8857151](https://chromium-review.googlesource.com/c/8857151)
+
+（6）[riscv] Compress out-of-range offset adjustments
+[RISC-V] 压缩超范围偏移调整 [CL8860319](https://chromium-review.googlesource.com/c/8860319)
+
+（7）[riscv] Compress RV_li constant shifts with c.slli
+[RISC-V] 使用 c.slli 压缩 RV_li 常量移位 [CL8863570](https://chromium-review.googlesource.com/c/8863570)
+
+（8）[riscv] Enable Sparkplug Plus on riscv64
+[RISC-V] 在 riscv64 上启用 Sparkplug Plus [CL8429483](https://chromium-review.googlesource.com/c/8429483)
+
+（9）[riscv] Save SIMD registers in WasmDebugBreak
+[RISC-V] 在 WasmDebugBreak 中保存 SIMD 寄存器 [CL8885603](https://chromium-review.googlesource.com/c/8885603)
+
+（10）[riscv][regexp] Use unsigned stack-limit check in prologue
+[RISC-V][Regexp] 在序言中使用无符号栈上限检查 [CL8870115](https://chromium-review.googlesource.com/c/8870115)
+
+
+3. 本期审阅并合入的patch：
+
+（1）[riscv][maglev] Fix Int32ModulusWithOverflow logic for negative LHS
+[RISC-V][Maglev] 修复左操作数为负时 Int32ModulusWithOverflow 的判断逻辑 [CL8689667](https://chromium-review.googlesource.com/c/8689667)
+
+（2）[riscv] Correct code start address offset
+[RISC-V] 修正代码起始地址偏移 [CL8772949](https://chromium-review.googlesource.com/c/8772949)
+
+（3）[riscv] Fix instruction scheduler opcode classifications
+[RISC-V] 修正指令调度器的操作码分类 [CL8814541](https://chromium-review.googlesource.com/c/8814541)
+
+（4）[riscv] Fix protected pointer load access mode
+[RISC-V] 修正受保护指针的加载访问模式 [CL8819832](https://chromium-review.googlesource.com/c/8819832)
+
+（5）[riscv] Emit the Zihintpause hint for pause
+[RISC-V] 为 pause 指令发射 Zihintpause 提示 [CL8848554](https://chromium-review.googlesource.com/c/8848554)
 
 ### OpenJDK
 
