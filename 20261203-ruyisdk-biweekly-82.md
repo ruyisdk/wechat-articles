@@ -51,6 +51,11 @@
 
 ### 基础C库
 
+- GLIBC:
+  - 移植了 tgamma, tgammaf, acoshf, acospif  至现有的 glibc libmvec 框架。
+- newlib:
+  - 移植了 cbrtf, erf, erfc, erfcf, erff, tgamma, tgammaf 至现有的 newlib 向量数学框架。
+
 ### GCC
 
 ### LLVM
