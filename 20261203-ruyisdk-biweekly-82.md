@@ -2,7 +2,23 @@
 
 ## 卷首语
 
->
+各位 RISC-V 开发者与 RuyiSDK 社区伙伴，大家好！
+
+时值十二月，2026 年已近年末。此前在 RVSC 2026 上亮相的“芯动挑战”手势识别小游戏，其演示源码现已上架 RuyiSDK 软件源，欢迎参照这篇[使用分享](https://ruyisdk.cn/t/topic/2955)部署试玩；也欢迎在社区继续告诉我们，您还想看到哪些演示与示例。 包管理器 [0.55.0](https://github.com/ruyisdk/ruyi/releases/tag/0.55.0) 和 VS Code 插件 [0.1.8](https://github.com/ruyisdk/ruyisdk-vscode-extension/releases/tag/0.1.8) 已发布，欢迎大家使用并给与建议与反馈。
+
+本期各条线进展丰富，要点如下：
+
+- **P 扩展验证与编译器上游**：LLVM 已完成 P 扩展 intrinsics 的全部上游提交，并完成基于草案 v0.6 的 API 覆盖率、正确性与动态指令数验证——RV64 991/991、RV32 971/971 全部通过，图像 SAD 与 Q15 DSP 用例结果均与独立参考实现一致、动态指令数显著下降（指令数降幅不等于实机加速比）；本期另有 ACLIC 快速中断代码生成等 3 项 PR 合入。GCC 完成 5 项上游提交，Zbkb/Zbkc 的 CRC64 优化在 K1 实机微基准中减少 83.1% 的执行周期。
+
+- **工具链生态与运行时**：Binutils 8 项上游提交中，Zcmt 表跳转链接器松弛优化正式进入主线，并新增 Svukte 1.0 与多款标准 Profile 支持；RISE CI 打通上游补丁自动发现与回归基线比对，合入 6 项 PR；V8 以 2 字节压缩指令改写常量装载与偏移调整，内置静态库体积减少约 7.5%；OpenJDK 合入 12 项 RISC-V 优化与修复，Go 在 1.28 特性冻结期提交多项浮点优化 CL，CRC32 及 archLog 等 2 项已合入。
+
+- **工具与开发体验**：包管理器 [0.55.0](https://github.com/ruyisdk/ruyi/releases/tag/0.55.0) 已发布并官方支持 Python 3.15，VS Code 插件 [0.1.8](https://github.com/ruyisdk/ruyisdk-vscode-extension/releases/tag/0.1.8) 版本也在月前发布；RuyiSDK IDE 适配新版下载后端、支持从状态栏检查并更新 Ruyi，初步支持插件分组启停；官网两款网页版镜像刷写工具正在内测，欢迎前往[设备页](https://ruyisdk.org/tryruyi/device/)与[镜像页](https://ruyisdk.org/tryruyi/imager/)试用并反馈建议。
+
+- **社区与内容建设**：软件源新增“芯动挑战”演示源码并更新 Bianbu、Armbian 等多款板级镜像；支持矩阵补齐 CanMV K230 与 Banana Pi BPI-F3 的中英文测试报告；开发板示例仓库新增 YOLOv8、ResNet50、Silero VAD、OpenBLAS SGEMM 等中文示例，SpacemiT K3 CoM260 Kit 的 ROS 2 课程开放至第 23 章。
+
+欢迎阅读正文，了解更详尽的更新内容，并期待您与我们一同参与社区共建。获取更多资讯、下载最新工具或参与技术讨论，欢迎通过文章最下方的渠道找到我们。
+
+下个版本计划于 2026 年 12 月底发布，敬请期待！
 
 ## 基础开发环境
 
@@ -37,6 +53,8 @@ RuyiSDK 团队仍在常态化维护 RuyiSDK 软件源。如您已有 RuyiSDK 包
 - 初步支持插件分组启用和禁用
 
 ### 版本测试及遗留问题
+
+Ruyi 0.55.0-beta.20261120 版本（[测试报告](https://gitee.com/yunxiangluo/ruyisdk-test/tree/master/20261123)）和 VS Code 插件 0.1.8-beta.1 版本（[测试报告](https://github.com/ruyisdk-test/ruyisdk-vscode-extension-test/tree/v0.1.8)）符合出口标准，准予发版。
 
 ## 社区与内容建设
 
@@ -246,7 +264,6 @@ Go 1.28 特性冻结，本期除bug修复外，特性变更和性能优化类CL�
 - 851245: cmd/internal/obj/riscv: use FLIS/FLID for float constants on rva23u64 | https://go-review.googlesource.com/c/go/+/851245 使用 flis/flid 优化浮点加载
 - 769960: hash/crc32: add crc32 assembly support for riscv64 | https://go-review.googlesource.com/c/go/+/769960 优化 riscv64 crc32 性能【合入】
 - 862822: math: add assembly func archLog for riscv64 | https://go-review.googlesource.com/c/go/+/862822 优化 riscv64 archLog 性能【合入】
-### QEMU
 
 
 ---
