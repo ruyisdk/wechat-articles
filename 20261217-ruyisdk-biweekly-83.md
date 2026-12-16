@@ -41,6 +41,29 @@
 
 ### LLVM
 
+本期 5 项 PR 合入 LLVM 主线，涵盖 SelectionDAG 通用优化与 RISC-V P 扩展代码生成改进。
+
+#### SelectionDAG 通用优化
+
+- [DAG] Generalize sign-bit extraction in visitAND to low-bit masks
+  https://github.com/llvm/llvm-project/pull/248920
+  将符号位提取的合并规则从单比特掩码推广至连续低位掩码，在满足符号位条件时，将右移与掩码合并为一次右移，减少部分有符号除法、取余中计算修正量的指令。据本次测试结果，llvm-test-suite 中的 scimark2 性能提升约 4.8%。已合并
+
+#### P 扩展代码生成
+
+- [RISCV][P-ext] Select MSEQ, MSLT and MSLTU for scalar comparison masks
+  https://github.com/llvm/llvm-project/pull/252143
+  在 RV32+P 上，为符号扩展为全零或全一掩码的标量比较选择 `MSEQ`、`MSLT`、`MSLTU` 指令，减少比较结果转换为掩码所需的指令。已合并
+- [RISCV][P-ext] Add IsSignExtendingOpW to PABDSUMU.B
+  https://github.com/llvm/llvm-project/pull/252581
+  为 `PABDSUMU.B` 补充 `IsSignExtendingOpW` 属性，利用 RV64 上无符号字节绝对差之和最大为 2040 的范围信息，消除结果后冗余的 `sext.w`。已合并
+- [RISCV][P-ext] Fold 32-bit packed subvector inserts to PPAIREO.W/PACK on RV64
+  https://github.com/llvm/llvm-project/pull/248413
+  在 RV64 类型合法化前合并 32 位打包子向量插入，复用 `v2i32` 构造模式选择 `PPAIREO.W` 或 `PACK`，将相关序列从 14–16 条指令缩减为 1 条。已合并
+- [RISCV][P-ext] Fold shifts with out-of-range signed shift amounts
+  https://github.com/llvm/llvm-project/pull/243813
+  根据 P 扩展有符号移位量的语义，折叠常量移位量超出元素位宽的移位操作，减少冗余指令。已合并
+
 ### V8
 本期继续使用RVC指令集对代码尺寸进行深度优化。
 
