@@ -22,9 +22,12 @@
 
 ### 开发板支持矩阵
 
+- 更新 Banana Pi BPI-F3 的 Armbian 26.11.3 Xfce、Fedora 42 Minimal 中英文测试报告。[PR #418](https://github.com/ruyisdk/support-matrix/pull/418)
 
 ### 开发板示例仓库
 
+- 新增 SpacemiT K3 Pico-ITX 的 ArcFace 人脸相似度中文示例。[PR #63](https://github.com/ruyisdk/board-docs/pull/63)
+- 将 ROS 2 课程第 24 至 32 章移植到 SpacemiT K3 CoM260 Kit，并在开发板文档网站展示课程内容，涵盖机械臂建模、MoveIt2 运动规划、抓取与放置、目标检测及手眼标定。[前端更新](https://github.com/DuoQilai/board-docs-frontend/compare/9919d1195769467fdd2802936cdc348c2453cd70...4ea02beb1179fdab40966ee01372e6e5464c7d49)
 
 ### 官网&文档
 
