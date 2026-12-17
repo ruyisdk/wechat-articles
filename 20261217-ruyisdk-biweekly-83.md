@@ -9,6 +9,35 @@
 
 ### 包管理器
 
+由于 RuyiSDK 发版周期调整，RuyiSDK 包管理器的 0.56.0 版本预期将在 12 月底正式发布，对应的包管理器版本也为 0.56.0。欢迎大家下载 0.56.0-beta.20261217 版本进行测试，或下载 RuyiSDK 包管理器当前最新稳定版本 0.55.0 试用。
+
+本次 RuyiSDK 包管理器的更新主要包含了以下内容：
+
+* `ruyi install` 现已支持为图形界面（GUI）应用安装符合 XDG 规范的桌面启动器条目与图标。这些启动器和图标会随着软件的更新或移除被自动同步更新或移除。大部分 Linux 桌面环境均遵循此规范，这意味着用户通过 `ruyi install` 安装 GUI 应用之后，可以方便地在桌面环境直接使用这些应用了。
+  * 如一个包本身被安装成功，但它的系统集成安装却失败，可以在原先的 `ruyi install` 命令上增加 `--resync-integrations` 以重试。
+  * `ruyi` 会记录每个受系统集成管理的文件的“出厂状态”。若用户发起更新或移除一个软件包，而这个软件包的系统集成文件被用户或其他程序修改过，`ruyi` 将拒绝更新或移除该软件包，并向用户提供相应文件原貌与被检测到的差异，供用户自行决断：停止原定的软件包操作，或是回退相关修改以允许软件包被操作。
+* `ruyi venv` 现已提供 `ruyi-activate.sh` 以兼容 POSIX sh。激活方法相同，但需要用 `ruyi_deactivate`（注意下划线而非连字符）取消激活。为保持统一，现有的 Bash、Fish 激活脚本也支持了 `ruyi_deactivate` 的用法，且原先的 `ruyi-deactivate` 支持不会被移除。许多环境，如一些 CI 的运行环境，或容器化发行版，默认不提供 Bash 等“重量级”shells，而只提供最基本的 POSIX sh 功能，例如 dash 或 BusyBox ash。
+* 修复了虚拟环境激活脚本的一些有问题的边界情况。
+* 插件 API 迭代：
+  * 在提供 `call-subprocess-v1` 特性的上下文，新增了 `call-subprocess-capture-v1` 特性，表示 `RUYI.call_subprocess_argv` 可接受一个 `capture_output: bool` 的 keyword-only 参数，当它为真时返回类型将变为 `tuple[int, str]`，即子进程状态码与其 stdout 的已解码字符串形式。因为暂未支持流式处理，请不要试图抓取巨大的输出内容，此能力预计将在后续版本推出。感谢 [@weilinfox][@weilinfox] 贡献此功能！
+  * 新增了 `jinja2-v1` 特性。具备此特性时，`RUYI.jinja2` 可用；初期提供 `RUYI.jinja2.render` 接口，供插件调用 Jinja2 渲染复杂文本内容。详见 ruyi 源码相关实现。
+  * 新增了“系统集成类别”类型的插件，约定命名为 `ruyi-integration-<类别 ID>`，用于为包管理器提供安装某些软件包后，代用户将其集成进（当前用户身份有权修改配置的）用户系统的能力。
+* 工程化迭代：
+  * 升级了 Python 静态检查器 ruff 到 0.17.x，对 ruyi 代码库进行了全量重构以通过大量新增检查。
+  * 更新了依赖版本。
+  * 更新了 Linux 环境的构建环境基础镜像。
+  * 更新所有单文件 `ruyi` 发行版的构建用 Python 版本到 3.15.x。
+  * 将 linux/riscv64 移植的构建过程接入 [RISE 提供的 Python wheels 服务](https://pypi.riseproject.dev/)以稍许提高构建速度。
+
+[@weilinfox]: https://github.com/weilinfox
+
+以 RuyiSDK IDE 为例，您用 0.56.x 版本的 ruyi 通过 `ruyi install ruyisdk-ide` 成功将其安装后，将可以从桌面环境方便访问它了。在 GNOME 桌面环境下的展示效果如：
+
+![GNOME 启动器中的 RuyiSDK IDE](images/biweekly-83/ruyisdk-ide-in-desktop-launcher-menu.webp)
+
+欢迎试用或来上游围观；您的需求是我们迭代开发的目标和动力。
+
+RuyiSDK 团队仍在常态化维护 RuyiSDK 软件源。如您已有 RuyiSDK 包管理器了，您可通过 `ruyi update` 获取近两周的更新：我们保证这些内容兼容 RuyiSDK 包管理器的近 3 个正式版本。
 
 ### RuyiSDK IDE
 
@@ -23,6 +52,17 @@
 
 
 ### packages-index 资源更新
+
+本次 RuyiSDK 软件源的更新主要包含了以下内容：
+
+* 新增软件包：
+  * `editor/ruyisdk-ide`: 完整的基于 VSCode 架构的 RuyiSDK IDE。
+* 更新软件包：
+  * `emulator/qemu-system-riscv-upstream`: 新增桌面启动器支持，无其他更新。如有需要，可用 `ruyi install --resync-integrations` 为其补上桌面启动器。
+  * `board-image/zhihe-*`: 补充明文 HTTP 下载链接，以绕过知合计算官方服务器 TLS 证书过期的问题。感谢 [@weilinfox] 的贡献！
+
+您也可以亲自参与
+RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查看、修改我们的[部分打包脚本](https://github.com/ruyisdk/ruyici)与[软件源仓库](https://github.com/ruyisdk/packages-index)。今后，按照本年度的开发计划，我们也将支持有权的第三方贡献者通过程序化的方式上传软件包、系统镜像等分发文件，以便利打包工作。
 
 
 ### 开发板支持矩阵
