@@ -169,6 +169,25 @@
 
 ### Go
 
+Go 1.28特性冻结，因此本期变更聚焦于修复bug与文档说明
+
+本期提出的主线CL:
+
+- 871824: cmd/internal/obj/riscv: check shamt range for Zbs | https://go-review.googlesource.com/c/go/+/871824 新增对zbs shamt 范围的检查与限制 【合入】
+- 871881: cmd/internal/obj/riscv: relax CJ to JAL for large offset | https://go-review.googlesource.com/c/go/+/871881 新增对 CJ 指令跳转条件过大时 relax 到 JAL 的功能
+- 871022: cmd/internal/obj/riscv: clarify non-commutative operand for riscv64 | https://go-review.googlesource.com/c/go/+/871022 新增对非交换指令的文档说明 【合入】
+- 873161: cmd/internal/obj/riscv: document default rounding modes | https://go-review.googlesource.com/c/go/+/873161 新增对取整模式的文档
+- 873162: cmd/internal/obj/riscv: enable FMA rounding modes for riscv64 | https://go-review.googlesource.com/c/go/+/873162 汇编器添加 FMA 取整模式的支持
+- 872864: cmd/internal/obj/riscv: support atomic ordering suffixes | https://go-review.googlesource.com/c/go/+/872864 添加原子指令的顺序后缀支持
+- 872865: cmd/compile: use release stores for StoreRel on riscv64 | https://go-review.googlesource.com/c/go/+/872865 优化 store 指令的 lower 性能
+
+本期审阅的主线CL:
+
+- 869823: cmd/internal/obj/riscv: fix loads and stores with large offsets | https://go-review.googlesource.com/c/go/+/869823 修复大范围跳转内存 load/store 【合入】
+- 869469: hash/crc32: fix riscv64 CLMUL byte-alignment operand order | https://go-review.googlesource.com/c/go/+/869469 修复 crc32 中 CLMUL 对齐指令顺序问题 【合入】
+- 874681: internal/cpu: add zba and zbs extension detection for riscv64 | https://go-review.googlesource.com/c/go/+/874681 runtime 新增 zba/zbs 扩展侦测
+- 717980: runtime, cmd/internal/obj/riscv: support spin lock on riscv64 | https://go-review.googlesource.com/c/go/+/717980 通过Zihintpause 扩展添加 spin lock 支持
+
 ### QEMU
 
 ## 社区动态
