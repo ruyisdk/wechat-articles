@@ -43,6 +43,31 @@
 ### 基础C库
 
 ### GCC
+- 完善 RISC-V 标准 Profiles 支持，新增 RVA20S64、RVA22S64，并更新 RVA23S64、RVB23S64 的特权架构版本信息。
+  https://github.com/gcc-mirror/gcc/commit/44d7843e25e171970477dbafae7d0f9a850c588e
+  https://github.com/gcc-mirror/gcc/commit/2d45a31123e2cc5cd46f02d0861e4f1fb132fdc5
+- 新增 S 模式物理内存保护（SPMP）相关扩展支持，完善 Sspmp、Sspmpen、Smpmpdeleg 的架构识别及依赖关系。
+  https://github.com/gcc-mirror/gcc/commit/bc9097a6ed8f319cc024239e70bc15ca2efcc982
+  
+### Binutils
+- 修复 Zcmp 压栈指令寄存器列表解析错误，解决汇编器未报错但实际生成指令遗漏寄存器保存的问题。
+  https://github.com/gnutools/binutils-gdb/commit/a74d3500e747f4b7a6f3d41019b76acd859f6ec8
+- 完善 Zcmt 与 Zcd 扩展冲突检测，在汇编和链接阶段识别指令编码冲突，避免生成不兼容的目标文件。
+  https://github.com/gnutools/binutils-gdb/commit/585d995c543ec8ab9a50352bd564ccc864e5db73
+- 完成 RV64 COFF 重定位支持原型及 UEFI 启动验证，支持原生 COFF 目标文件汇编与链接，目前处于上游审核及标准化讨论阶段。
+  https://patchwork.sourceware.org/project/binutils/list/?series=71136
+  https://github.com/riscv-non-isa/riscv-elf-psabi-doc/issues/522#issuecomment-7383778713
+  
+### 生态建设（RISE-CI）
+- 通过 CI 定位 GCC 栈回溯问题。 将 12 种测试配置下的 196 条新增失败定位至同一项汇编检查，进一步构造最小复现用例，发现 RV64 向量栈帧回溯存在 16 字节偏差，目前持续跟踪修复。
+  https://github.com/riseproject-dev/gcc-postcommit-ci/issues/370
+- 优化 Precommit 与 Postcommit 测试资源调度，实现重复测试任务去重、空闲构建机双向共享及大规模源码包断点续传，提高现有计算资源利用率。
+  https://github.com/riseproject-dev/gcc-precommit-ci/pull/399
+  https://github.com/riseproject-dev/gcc-postcommit-ci/pull/356
+  https://github.com/riseproject-dev/gcc-precommit-ci/pull/558
+- 完善补丁测试报告自动归档机制，解决历史报告因分页限制长期积压的问题，本期累计关闭 409 条补丁测试报告。
+  https://github.com/riseproject-dev/riscv-gnu-toolchain-ci/pull/6
+  https://github.com/riseproject-dev/gcc-precommit-ci/pull/414
 
 ### LLVM
 
