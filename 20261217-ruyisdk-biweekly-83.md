@@ -82,6 +82,12 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 
 ### 基础C库
 
+- glibc
+  - 将 `cdfnorm`、`cdfnorminv` 移植至 RISC-V libmvec 框架，完成本轮例程移植。两项例程在测试范围内相对 MPFR 的最大误差均不超过 1 ULP。
+  - 调优 `acosf`、`asinf` 等 6 个向量例程，其中 `asinf` 在 MUSE-Pi 上的测试性能最高达到标量实现的 5.38 倍。
+- newlib
+  - `strlen`、`strnlen`、`strchr`、`strrchr`、`strcmp`、`strncmp`、`strcpy`、`strncpy`、`strcat`、`strncat`、`strspn`、`strcspn`、`strpbrk` 共 13 个接口的 RISC-V RVV 向量优化实现已合入上游主线。
+
 ### GCC
 - 完善 RISC-V 标准 Profiles 支持，新增 RVA20S64、RVA22S64，并更新 RVA23S64、RVB23S64 的特权架构版本信息。
   https://github.com/gcc-mirror/gcc/commit/44d7843e25e171970477dbafae7d0f9a850c588e
