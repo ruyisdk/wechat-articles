@@ -2,6 +2,8 @@
 
 Articles posted on RUYISDK WeChat Account. Mostly written in Simp. Chinese.
 
+[RuyiSDK双周进展汇报  第083期·2026年12月17日](https://github.com/ruyisdk/wechat-articles/blob/main/20261217-ruyisdk-biweekly-83.md)
+
 [RuyiSDK双周进展汇报  第082期·2026年12月03日](https://github.com/ruyisdk/wechat-articles/blob/main/20261203-ruyisdk-biweekly-82.md)
 
 [RuyiSDK双周进展汇报  第081期·2026年11月19日](https://github.com/ruyisdk/wechat-articles/blob/main/20261119-ruyisdk-biweekly-81.md)
