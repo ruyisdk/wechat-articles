@@ -194,18 +194,14 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 
 ### OpenJDK
 
-# Reviewed JDK-mainline PRs 工作总结
+Reviewed JDK-mainline PRs 工作总结:
 
-## 整体
-
-1 个大型 JEP review + 8 个 RISC-V 平台 PR（性能优化、AOT 配套正确性、原子操作、测试修复）+ 1 个 SA 修复；其中 8 个已合并，1 个在 review 中，1 个关闭待重提。
-
-## 大型特性
+(1) 大型特性
 
 - **[#30778](https://github.com/openjdk/jdk/pull/30778) — JEP 544: AOT Code Compilation**（已合并）
   Leyden 项目的重要一步，在训练运行中将应用方法编译为优化本地代码并存入 AOT cache（JEP 483），生产运行启动时直接加载，显著改善启动与预热时间。Vladimir Kozlov 主导的大型改动（107 commits、10 位 co-author），涉及 hotspot/build/GC 多模块。
 
-## RISC-V 性能优化
+(2) RISC-V 性能优化
 
 - **[#32346](https://github.com/openjdk/jdk/pull/32346) — sv39 下用更少指令物化指针**（open，review 中）
   `movptr` 原按 48 位 VA 生成 5–6 条指令；检测到 satp 为 sv39 时改用 `lui+addi+slli(9)` 短序列，低 9 位并入尾部访存/跳转 offset。review 中处理了 ic_call 哨兵值、SV57 回退安全性等问题；SPECjbb2015 max-jOPS 约 +2%。
@@ -219,7 +215,7 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 - **[#33016](https://github.com/openjdk/jdk/pull/33016) — 删除窄值 Zacas cmpxchg 冗余寄存器拷贝**（已合并）
   UseZacas 路径中一条"保存期望值"的 `mv` 实为同寄存器自拷贝（no-op），直接删除。
 
-## RISC-V 正确性修复
+(3) RISC-V 正确性修复
 
 - **[#33081](https://github.com/openjdk/jdk/pull/33081) — 加载 AOT code cache 时检查 SATP 模式**（已合并）
   不同虚拟地址位数（Sv39/48/57）下指针物化序列不同，跨模式复用缓存会出错；创建时记录 satp 模式，加载时不一致则拒用缓存。与 #32346 配套。
@@ -233,7 +229,7 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 - **[#31774](https://github.com/openjdk/jdk/pull/31774) — Zbb andn/orn/xnor AD 匹配**（closed 未合并）
   review 中纠正了前提——andn/orn 实际已能匹配，只缺 xnor 规则，且性能数据不可信；建议改为聚焦 IR 测试并移至 compiler/c2/riscv64。作者改题后关闭，拟重新提交。
 
-## Serviceability
+(4) Serviceability
 
 - **[#33024](https://github.com/openjdk/jdk/pull/33024) — RISCV64CurrentFrameGuess 死循环**（已合并，commit 2365ecc）
   SA 栈回溯中猜测帧形成循环 sender 链导致 JStackStressTest 超时；与 AArch64/AMD64 一致，拒绝 sender SP 不前进的候选帧。
