@@ -2,14 +2,25 @@
 
 ## 卷首语
 
->
+各位 RISC-V 开发者与 RuyiSDK 社区伙伴，大家好！
+
+近期，RuyiSDK 随如意社区亮相上海举办的 2026 RISC-V 产业发展大会，现场多套可交互开发样例开放体验，与产业伙伴和开发者做了面对面交流，欢迎阅读[现场报道](https://ruyisdk.cn/t/topic/2978)。本期各条线进展如下：
+
+- **工具与开发体验**：包管理器 [0.56.0-beta.20261217](https://github.com/ruyisdk/ruyi/releases/tag/0.56.0-beta.20261217) 开放测试，正式版预计 12 月底发布。本期最大亮点是 `ruyi install` 现已支持为 GUI 应用安装符合 XDG 规范的桌面启动器与图标，并随软件更新或移除自动同步；若集成文件被用户改动，安装器会拒绝操作并给出差异供用户决断。以 RuyiSDK IDE 为例，安装后即可在 GNOME 等桌面环境中直接启动。此外，`ruyi venv` 新增兼容 POSIX sh 的 `ruyi-activate.sh`；插件 API 引入 Jinja2 渲染、子进程输出捕获与"系统集成类别"插件（感谢 [@weilinfox](https://github.com/weilinfox) 贡献）。VS Code 插件发布 [0.1.9-beta.1](https://github.com/ruyisdk/ruyisdk-vscode-extension/releases/tag/0.1.9-beta.1)，支持安装过程取消、移除 5 分钟超时等改进；Ruyi Imager [2.0.0 RC1](https://github.com/ruyisdk/ruyi-imager/releases/tag/v2.0.0-rc.1) 也同期发布。三个工具均欢迎测试和反馈。
+
+- **社区与内容建设**：软件源新增 `editor/ruyisdk-ide` 软件包，并为 QEMU 补上桌面启动器；开发板支持矩阵更新 Banana Pi BPI-F3 的 Armbian/Fedora 测试报告；示例仓库新增 SpacemiT K3 Pico-ITX 的 ArcFace 人脸相似度示例，并将 ROS 2 课程第 24–32 章移植到 K3 CoM260 Kit，涵盖机械臂建模、MoveIt2 运动规划、抓取放置与手眼标定。
+
+- **基础组件与工具链**：glibc 完成本轮 libmvec 例程移植，`cdfnorm`/`cdfnorminv` 在测试范围内相对 MPFR 的最大误差不超过 1 ULP；调优 `acosf`、`asinf` 等 6 个向量例程，其中 `asinf` 在 MUSE-Pi 上性能最高达标量实现的 5.38 倍。newlib 13 个字符串接口的 RVV 优化实现合入上游。GCC 完善标准 Profiles 与 SPMP 扩展支持；Binutils 修复 Zcmp 寄存器列表解析、完善 Zcmt/Zcd 冲突检测，并推进 RV64 COFF 重定位与 UEFI 启动验证。RISE-CI 将 12 种测试配置下的 196 条新增失败定位到同一项汇编检查，进而发现 RV64 向量栈帧回溯存在 16 字节偏差（跟踪修复中），同时优化测试资源调度、归档 409 条历史报告。
+
+- **编译器与运行时**：LLVM 本期 5 项 PR 合入主线，SelectionDAG 符号位提取泛化使 scimark2 提升约 4.8%，P 扩展代码生成将 RV64 上 32 位打包子向量插入从 14–16 条指令缩减为 1 条；V8 继续以 RVC 压缩代码尺寸，将小常量加载压成 `c.li`；OpenJDK 合入 JEP 544 AOT 代码编译这一大型特性，并推进 sv39 指针物化、原子内存序等 RISC-V 优化与正确性修复；Go 处于 1.28 特性冻结期，本期以 bug 修复、文档完善与汇编器能力补充为主，新增 Zbs 立即数范围检查、CJ→JAL 放宽、FMA 取整模式与原子顺序后缀支持。
+
+更多细节请见正文。获取更多资讯、下载最新工具或参与技术讨论，欢迎通过文章最下方的渠道找到我们，期待您与我们一同参与社区共建。
 
 ## 基础开发环境
 
-
 ### 包管理器
 
-由于 RuyiSDK 发版周期调整，RuyiSDK 包管理器的 0.56.0 版本预期将在 12 月底正式发布，对应的包管理器版本也为 0.56.0。欢迎大家下载 0.56.0-beta.20261217 版本进行测试，或下载 RuyiSDK 包管理器当前最新稳定版本 0.55.0 试用。
+由于 RuyiSDK 发版周期调整，RuyiSDK 包管理器的 0.56.0 版本预期将在 12 月底正式发布，对应的包管理器版本也为 0.56.0。欢迎大家下载 [0.56.0-beta.20261217](https://github.com/ruyisdk/ruyi/releases/tag/0.56.0-beta.20261217) 版本进行测试，或下载 RuyiSDK 包管理器当前最新稳定版本 0.55.0 试用。
 
 本次 RuyiSDK 包管理器的更新主要包含了以下内容：
 
@@ -41,12 +52,32 @@ RuyiSDK 团队仍在常态化维护 RuyiSDK 软件源。如您已有 RuyiSDK 包
 
 ### RuyiSDK IDE
 
-- 
+VS Code 插件近期发布了 [0.1.9-beta.1](https://github.com/ruyisdk/ruyisdk-vscode-extension/releases/tag/0.1.9-beta.1) 版本，主要更新包括：
+
+(1) 功能改进
+
+- 安装软件包的过程现在支持随时取消，用户可在安装完成前中止操作。[`3a16d0a`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/3a16d0a)
+- 移除了安装软件包的 5 分钟超时限制，大体积软件包不会再因超时被中途打断。[`6a53de4`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/6a53de4)
+- 当系统没有 bash 可用时，构建步骤会自动改用 sh 执行，避免在精简环境下构建失败。[`44f761b`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/44f761b)
+- 创建 venv 时，如果当前主机没有可用工具链，或者没有工具链满足所选配置方案的要求，现在会直接报错并说明具体原因，不再返回空列表。[`7a3394f`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/7a3394f)
+- 解压软件包选择保存位置时，较长的路径改为在下方详情行显示，选项标题保持简短，提升长路径场景下的可读性。[`1f0f0c5`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/1f0f0c5)
+
+(2) 问题修复
+
+- 修复了手动删除 venv 目录后再次执行清理操作时报错的问题。[`0b62c47`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/0b62c47)
+- 创建 venv 时，同一工具链不允许同时选中多个版本，避免产生冲突的配置。[`0a3b861`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/0a3b861)
+- 软件包数量标签现按单复数正确显示，例如「1 package / 2 packages」「1 version / 2 versions」。[`f59c13d`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/f59c13d)
+- 仅在特定上下文中有意义的命令（复制包 ID、删除 venv、仓库启用/禁用/删除/设置优先级等）不再出现在命令面板里。[`34d4064`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/34d4064)
+- 新闻缓存目录改为跨平台的正确位置：遵循 XDG_CACHE_HOME 环境变量，macOS 下使用 `~/Library/Caches`。[`02951e6`](https://github.com/ruyisdk/ruyisdk-vscode-extension/commit/02951e6)
+
+(3) 开发体验
+
+- 开发环境要求升级至 Node.js ≥ 22.12，`@vscode/test-electron` 升级到 3.x，并在贡献指南中补充了 `npm test` 自动化测试的说明。
+
+RuyiSDK IDE 近期更新：
 - 插件分组功能调整为仅工作区生效
 - 测试 K3 开发板的适配
 - 预装中文语言包
-
-### 版本测试及遗留问题
 
 ## 社区与内容建设
 
@@ -74,11 +105,7 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 - 新增 SpacemiT K3 Pico-ITX 的 ArcFace 人脸相似度中文示例。[PR #63](https://github.com/ruyisdk/board-docs/pull/63)
 - 将 ROS 2 课程第 24 至 32 章移植到 SpacemiT K3 CoM260 Kit，并在开发板文档网站展示课程内容，涵盖机械臂建模、MoveIt2 运动规划、抓取与放置、目标检测及手眼标定。[前端更新](https://github.com/DuoQilai/board-docs-frontend/compare/9919d1195769467fdd2802936cdc348c2453cd70...4ea02beb1179fdab40966ee01372e6e5464c7d49)
 
-### 官网&文档
-
-
 ## 基础组件
-
 
 ### 基础C库
 
@@ -254,8 +281,6 @@ Go 1.28特性冻结，因此本期变更聚焦于修复bug与文档说明
 - 869469: hash/crc32: fix riscv64 CLMUL byte-alignment operand order | https://go-review.googlesource.com/c/go/+/869469 修复 crc32 中 CLMUL 对齐指令顺序问题 【合入】
 - 874681: internal/cpu: add zba and zbs extension detection for riscv64 | https://go-review.googlesource.com/c/go/+/874681 runtime 新增 zba/zbs 扩展侦测
 - 717980: runtime, cmd/internal/obj/riscv: support spin lock on riscv64 | https://go-review.googlesource.com/c/go/+/717980 通过Zihintpause 扩展添加 spin lock 支持
-
-### QEMU
 
 ## 社区动态
 **[RuyiSDK 亮相 2026 RISC‑V 产业发展大会，多套交互式样例现场开放体验](https://ruyisdk.cn/t/topic/2978)**：RuyiSDK 随如意社区参与上海举办的RISC‑V产业发展大会，现场展出多套可交互开发样例，与产业伙伴、开发者开展技术交流。
