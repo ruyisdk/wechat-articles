@@ -22,9 +22,16 @@
 
 ### 开发板支持矩阵
 
+- 更新 CanMV K230 的 Debian trixie/sid、Ubuntu 24.04 LTS、NuttX 13.1.1 中英文测试报告，新增 Buildroot 2025.02.1 中英文测试报告。[PR #419](https://github.com/ruyisdk/support-matrix/pull/419)、[PR #421](https://github.com/ruyisdk/support-matrix/pull/421)
+- 补全 Milk-V Mars 的 Debian 13.1 测试报告元数据。[PR #420](https://github.com/ruyisdk/support-matrix/pull/420)
+- 更新 Banana Pi BPI-F3 的 OpenWrt SNAPSHOT 中英文测试报告，新增 Fedora 42 Workstation（GNOME）和 Fedora 41 Xfce 中英文测试报告。[PR #422](https://github.com/ruyisdk/support-matrix/pull/422)
 
 ### 开发板示例仓库
 
+- 新增 Milk-V Jupiter2 的 tiny-AES-c 加解密中文示例。[PR #64](https://github.com/ruyisdk/board-docs/pull/64)
+- 为 HiFive Premier P550 补充 ResNet50 CPU 推理示例的源码和构建文件，并提交 BF16 GEMM 测试向量验证、Zstd 压缩与解压中文示例。[PR #62](https://github.com/ruyisdk/board-docs/pull/62)、[PR #65](https://github.com/ruyisdk/board-docs/pull/65)
+- 将 ROS 2 课程第 33 至 35 章移植到 SpacemiT K3 CoM260 Kit，并在开发板文档网站展示课程内容，涵盖视觉大模型应用、视觉抓取和综合实训。[课程移植](https://github.com/DuoQilai/ROS2_RISCV/compare/28eac13fbd55713aaeed2fd0aef673b1272fc8f7...956333f687630c7075daeeb736a17aa5a0d82966)、[前端更新](https://github.com/DuoQilai/board-docs-frontend/commit/8a433f514da78a612238d109353f6c16c70b4e57)
+- 在开发板文档网站为 CoM260 Kit 的 ROS 2 第 23 章分别提供建图和导航实验入口，并修复课程视频无法拖动进度条的问题。[PR #22](https://github.com/DuoQilai/board-docs-frontend/pull/22)、[PR #23](https://github.com/DuoQilai/board-docs-frontend/pull/23)
 
 ### 官网&文档
 
