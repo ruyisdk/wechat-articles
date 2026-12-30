@@ -50,6 +50,36 @@
 
 ### OpenJDK
 
+本期主要围绕 **OpenJDK RISC-V 后端**开展代码评审、技术讨论与验证支持，覆盖模板解释器、C1/C2 编译器、RVV 向量化、加密指令、原子操作及运行时内存管理等方向，共参与 10 个 PR 的推进工作。
+
+1. 完善浮点转换与加密运算支持
+
+- 推进模板解释器和 C1 对 `Float.float16ToFloat`、`Float.floatToFloat16` 的内联支持，补充 Zfh/Zfhmin 能力检查，并处理非规格化参数及 NaN、无穷值转换的正确性问题。[#32968](https://github.com/openjdk/jdk/pull/32968)
+- 推进基于 Zvkned 的 AES ECB 加解密 stubs，实现随向量长度扩展的批量处理、轮密钥复用及 AES-128/192/256 统一支持。PR 中的硬件测试显示，不同数据规模下加解密性能提升约 **3.4～4.8 倍**。[#32472](https://github.com/openjdk/jdk/pull/32472)
+
+2. 优化编译器代码生成与原子操作性能
+
+- 将 compare-to-int 改为无分支实现，减少分支预测失败开销，并简化目标寄存器与源寄存器重名时的处理。[#31960](https://github.com/openjdk/jdk/pull/31960)
+- 优化 LR/SC 实现的 CAS，利用 `sc.rl` 已有的内存序语义消除冗余前置内存屏障，在保证 RVWMO 内存序要求的前提下精简指令序列。[#33296](https://github.com/openjdk/jdk/pull/33296)
+- 推进 C2 冗余 `vsetvli/vsetivli` 消除优化，在寄存器分配后跟踪 SEW/VL 配置，支持基本块内及单前驱跨块复用，并对调用、安全点、GC 屏障和控制流汇合等场景进行保守失效处理；相关微基准吞吐量提升约 **40%**。[#33206](https://github.com/openjdk/jdk/pull/33206)
+
+3. 提升平台兼容性与运行时正确性
+
+- 放宽 SV57 环境下的 `satp` 模式检查，解决部分 Linux 环境中 JVM 初始化阶段误报“不支持 satp 模式”的问题，扩展 RISC-V 平台适配能力。[#32001](https://github.com/openjdk/jdk/pull/32001)
+- 修正 RISC-V 和 s390x 压缩类指针空间预留逻辑，避免启用压缩对象头时错误地按 4MiB 而非 4GiB 范围尝试预留地址空间。[#32954](https://github.com/openjdk/jdk/pull/32954)
+
+4. 修复 RVV 与 C2 相关问题
+
+- 修复 `Replicate/MaskAll` 节点被多个使用者共享时，因重复克隆和匹配触发 C2 断言的问题，通过检查使用者兼容性决定克隆或保留共享节点，提升向量化编译稳定性。[#32000](https://github.com/openjdk/jdk/pull/32000)
+- 修正 `replicate_imm5` 将向量的字节数误传为元素个数的问题，确保 `vsetvli_helper` 使用正确的 AVL/VL 配置。[#33219](https://github.com/openjdk/jdk/pull/33219)
+
+5. 完善测试适配与质量保障
+
+- 修正启用 Zalasr 时 `TestImplicitNullChecks` 的 IR 检查规则，区分间接寻址下无法进行隐式空指针检查的场景，同时保留禁用 Zalasr 时的测试覆盖，不改变运行时空指针检查行为。[#33205](https://github.com/openjdk/jdk/pull/33205)
+- 相关改动覆盖 tier1～tier3、Vector API、Float16、AES、jcstress 及 JMH 微基准测试，并涉及 QEMU、K3、SG2044 和不同 VLEN 配置，兼顾功能正确性、性能收益和硬件适配。
+
+整体来看，本月工作兼顾了**新功能建设、性能优化、缺陷修复和平台适配**，进一步完善了 OpenJDK RISC-V 后端的编译与运行时能力。
+
 ### Go
 
 ### QEMU
