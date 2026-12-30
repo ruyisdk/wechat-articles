@@ -34,6 +34,14 @@
 
 ### 基础C库
 
+- glibc:
+  - 优化了 `tanpif`、`sinhf`、`sqrt`、`hypotf` 等向量例程；`hypotf` 在 MUSE-Pi 上的实测性能达到标量实现的 5.21 倍。
+  - 优化了 `atan2pi`、`asinf`，其中 `asinf` 在 MUSE-Pi 上的实测性能达到标量实现的 4.27 倍。
+  - 适配了 Linux 上游 RVA23 探测接口变更，更新了 hwcaps-subdir 的探测逻辑。
+- newlib:
+  - 继续优化 gamma 族函数，在 MUSE-Pi 上绝大部分函数的加速比超过 1；在数组元素数较大的前提下，向量接口已普遍优于标量接口。
+  - 将此前因性能问题未合入的 `strchrnul`、`strstr` 补丁修订至 v4 并重新提交上游，在 A210 和 MUSE-Pi 的 glibc benchtests 测试中，两者性能均较 v3 有所提升。两项补丁当前仍在评审中。
+
 ### GCC
 
 ### LLVM
