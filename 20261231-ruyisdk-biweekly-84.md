@@ -89,6 +89,15 @@
 
 ### Go
 
+围绕 Go 1.28 修复bug，更新 OGO 的 proposal
+
+- 877461: runtime: fix riscv64 stack alignment for C calls | https://go-review.googlesource.com/c/go/+/877461 修复 C 调用的栈对齐问题
+- 849965: cmd/internal/obj/riscv: reject a masked instruction writing over v0 | https://go-review.googlesource.com/c/go/+/849965 拒绝RVV mask类型指令写入 v0
+- 877941: cmd/compile: fix the riscv64 compressed register mask | https://go-review.googlesource.com/c/go/+/877941 修复错误的 riscv64 压缩指令的寄存器分配mask
+- 878071: cmd/internal/objabi,cmd/link: support riscv64 absolute relocation | https://go-review.googlesource.com/c/go/+/878071 支持 riscv64 绝对地址的重定位
+- 878072: cmd/internal/objabi,cmd/link: support TLS relocation for riscv64 | https://go-review.googlesource.com/c/go/+/878072  支持 riscv64 的 TLS 重定位
+- proposal: all: support RISC-V optimization guidance options in GORISCV64 | https://github.com/golang/go/issues/81935 更新 OGO proposal
+
 ### QEMU
 
 ## 社区动态
