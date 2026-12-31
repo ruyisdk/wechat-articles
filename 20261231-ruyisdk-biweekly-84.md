@@ -39,6 +39,17 @@ RuyiSDK 团队仍在常态化维护 RuyiSDK 软件源。如您已有 RuyiSDK 包
 
 ### RuyiSDK IDE
 
+VS Code 插件于 12 月 28 日发布了 [1.0.0](https://github.com/ruyisdk/ruyisdk-vscode-extension/releases/tag/1.0.0) 正式版，在 0.1.9-beta.1 的基础上，主要更新包括：
+
+(1) 功能改进
+
+- 支持添加仅本地使用的软件仓库，在输入仓库 URL 时直接按回车即可。[PR #315](https://github.com/ruyisdk/ruyisdk-vscode-extension/pull/315)
+
+(2) 问题修复
+
+- 修复 Ruyi 0.54 和 0.55 下软件包下载进度无法正常显示的问题，根据包管理器版本选择相应的进度解析方式。[PR #306](https://github.com/ruyisdk/ruyisdk-vscode-extension/pull/306)
+- 修复用户主动取消软件包安装时误报安装失败的问题，并在安装操作结束后刷新软件包列表。[PR #316](https://github.com/ruyisdk/ruyisdk-vscode-extension/pull/316)
+
 ### 版本测试及遗留问题
 
 ## 社区与内容建设
