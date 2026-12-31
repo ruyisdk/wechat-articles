@@ -76,6 +76,10 @@ RuyiSDK IDE 于近日发布了 [1.0.0](https://github.com/ruyisdk/ruyisdk-ide/re
 - 更新了 Eclipse IDE 文档中过时的信息。
 
 ### 版本测试及遗留问题
+- Ruyi 包管理器 0.56.0-beta.20261217 版本经测试符合出口标准，准予发版。[测试报告](https://gitee.com/yunxiangluo/ruyisdk-test/tree/master/20261218
+)
+- RuyiSDK VSCode 插件 0.1.9-beta.1 版本经测试符合出口标准，准予发版。 [测试报告](https://github.com/ruyisdk-test/ruyisdk-vscode-extension-test/tree/v0.1.9)
+- RuyiSDK IDE 1.0.0-beta.1 版本经测试符合出口标准，准予发版。[测试报告](https://gitee.com/yunxiangluo/ruyisdk-test/tree/master/20261218)
 
 ## 社区与内容建设
 
