@@ -6,7 +6,6 @@
 
 ## 基础开发环境
 
-
 ### 包管理器
 
 RuyiSDK 1.0 已于 2026 年 12 月 26 日发布，对应的包管理器版本也为 1.0.0。由于包管理器功能趋于稳定，我们将原计划的 0.56.0 正式版改为了 1.0.0 以表示未来的不兼容变更趋于减少。本次 RuyiSDK 包管理器的更新主要包含了以下内容：
@@ -50,11 +49,9 @@ VS Code 插件于 12 月 28 日发布了 [1.0.0](https://github.com/ruyisdk/ruyi
 - 修复 Ruyi 0.54 和 0.55 下软件包下载进度无法正常显示的问题，根据包管理器版本选择相应的进度解析方式。[PR #306](https://github.com/ruyisdk/ruyisdk-vscode-extension/pull/306)
 - 修复用户主动取消软件包安装时误报安装失败的问题，并在安装操作结束后刷新软件包列表。[PR #316](https://github.com/ruyisdk/ruyisdk-vscode-extension/pull/316)
 
-RuyiSDK IDE 于近日交付了 1.0.0-beta.1 版本，包含以下内容：
+RuyiSDK IDE 于近日发布了 [1.0.0](https://github.com/ruyisdk/ruyisdk-ide/releases/tag/1.0.0) 版本，包含以下内容：
 
-(1) 功能
-
-PR: https://github.com/ruyisdk/ruyisdk-ide/pull/1 其中包含：
+(1) 功能改进 [PR #1](https://github.com/ruyisdk/ruyisdk-ide/pull/1) 具体包含：
 
 - 解决打包的内置插件的语言问题，避免 VSCode 插件始终显示为英语。
 - 引入 clangd 语言服务器，为用户提供正确的语法高亮和引用跳转等功能。
@@ -62,18 +59,13 @@ PR: https://github.com/ruyisdk/ruyisdk-ide/pull/1 其中包含：
 - 限制版本号为正式版(vN.N.N)与测试版(vN.N.N-beta.N)。
 - 优化发布信息，添加与上一个正式版本的对比链接。
 
-(2) 文档
-
-(https://github.com/ruyisdk/ruyisdk-website/pull/676, https://github.com/ruyisdk/docs/pull/160)
-
+(2) 文档 [PR #676](https://github.com/ruyisdk/ruyisdk-website/pull/676)  [PR #160](https://github.com/ruyisdk/docs/pull/160)
 - 添加以香蕉派 BPI-SM10 为例的基础 C++ 开发、调试流程，包含截图和配置文件样例。
 - 更新了 Eclipse IDE 文档中过时的信息。
-
 
 ### 版本测试及遗留问题
 
 ## 社区与内容建设
-
 
 ### packages-index 资源更新
 
@@ -97,6 +89,8 @@ PR: https://github.com/ruyisdk/ruyisdk-ide/pull/1 其中包含：
   * `emulator/qemu-system-riscv-upstream`、`emulator/qemu-user-riscv-upstream`: 更新到了 11.2.0-ruyi.20261216，基于上游 QEMU 11.2.0。
   * `toolchain/gnu-ruyisdk`: 更新到了 0.20261229.0。
   * `toolchain/llvm-ruyisdk`: 更新到了 23.1.9-ruyi.20261228。
+  * `toolchain/gnu-upstream`: 更新到了 0.20261231.0。
+  * `toolchain/llvm-upstream`: 更新到了 23.1.8-ruyi.20261215。
 * 其他：
   * 修复了软件源内部插件在主干开发版本 Ruyi 中暴露出的 Starlark 兼容性问题。
   * 移除了已经不再必要的字符串翻译兼容模块。
@@ -119,9 +113,10 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 
 ### 官网&文档
 
+- 更新了 RuyiSDK 2026.12 产品介绍与[下载页面](https://ruyisdk.org/downloads/)，欢迎大家下载试用 RuyiSDK 产品。
+- [RuyiSDK 2026.12：面向 RISC-V 开发套件，从工具链到板级调试](https://ruyisdk.cn/t/topic/2989)
 
 ## 基础组件
-
 
 ### 基础C库
 
@@ -299,8 +294,6 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 - 878071: cmd/internal/objabi,cmd/link: support riscv64 absolute relocation | https://go-review.googlesource.com/c/go/+/878071 支持 riscv64 绝对地址的重定位
 - 878072: cmd/internal/objabi,cmd/link: support TLS relocation for riscv64 | https://go-review.googlesource.com/c/go/+/878072  支持 riscv64 的 TLS 重定位
 - proposal: all: support RISC-V optimization guidance options in GORISCV64 | https://github.com/golang/go/issues/81935 更新 OGO proposal
-
-### QEMU
 
 ---
 
