@@ -67,7 +67,7 @@ PR: https://github.com/ruyisdk/ruyisdk-ide/pull/1 其中包含：
 (https://github.com/ruyisdk/ruyisdk-website/pull/676, https://github.com/ruyisdk/docs/pull/160)
 
 - 添加以香蕉派 BPI-SM10 为例的基础 C++ 开发、调试流程，包含截图和配置文件样例。
-
+- 更新了 Eclipse IDE 文档中过时的信息。
 
 
 ### 版本测试及遗留问题
