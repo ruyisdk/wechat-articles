@@ -50,6 +50,26 @@ VS Code 插件于 12 月 28 日发布了 [1.0.0](https://github.com/ruyisdk/ruyi
 - 修复 Ruyi 0.54 和 0.55 下软件包下载进度无法正常显示的问题，根据包管理器版本选择相应的进度解析方式。[PR #306](https://github.com/ruyisdk/ruyisdk-vscode-extension/pull/306)
 - 修复用户主动取消软件包安装时误报安装失败的问题，并在安装操作结束后刷新软件包列表。[PR #316](https://github.com/ruyisdk/ruyisdk-vscode-extension/pull/316)
 
+RuyiSDK IDE 于近日交付了 1.0.0-beta.1 版本，包含以下内容：
+
+(1) 功能
+
+PR: https://github.com/ruyisdk/ruyisdk-ide/pull/1 其中包含：
+
+- 解决打包的内置插件的语言问题，避免 VSCode 插件始终显示为英语。
+- 引入 clangd 语言服务器，为用户提供正确的语法高亮和引用跳转等功能。
+- 引入 Open Remote - SSH 插件，为用户提供类似在 VSCode 上的远程开发体验。
+- 限制版本号为正式版(vN.N.N)与测试版(vN.N.N-beta.N)。
+- 优化发布信息，添加与上一个正式版本的对比链接。
+
+(2) 文档
+
+(https://github.com/ruyisdk/ruyisdk-website/pull/676, https://github.com/ruyisdk/docs/pull/160)
+
+- 添加以香蕉派 BPI-SM10 为例的基础 C++ 开发、调试流程，包含截图和配置文件样例。
+
+
+
 ### 版本测试及遗留问题
 
 ## 社区与内容建设
