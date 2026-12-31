@@ -2,7 +2,19 @@
 
 ## 卷首语
 
->
+各位 RISC-V 开发者与 RuyiSDK 社区伙伴，大家好！
+
+辞旧迎新之际，祝愿大家元旦快乐、万事如意！回望 2026 年，RuyiSDK 一路随 RISC-V 生态稳步前行；在新年的第一天，我们也很高兴把一份里程碑式的版本交付给大家——**RuyiSDK 2026.12 已于 12 月 31 日正式发布**，欢迎阅读[RuyiSDK 2026.12：面向 RISC-V 开发套件，从工具链到板级调试](https://ruyisdk.cn/t/topic/2989)了解产品全貌，并前往[下载页面](https://ruyisdk.org/downloads)获取最新版本。
+
+包管理器、VS Code 插件、IDE 这些核心工具组件版本号统一升级并对齐至 1.0.0，后续各组件按语义化版本 SemVer 规范独立演进。各组件保留独立版本号，可单独下载与使用。
+
+本期各条线进展如下：
+
+- **社区与内容建设**：软件源补齐历史上提供下载但未以 `source` 包形式收录的源码，并更新 QEMU（基于上游 11.2.0）、GNU/LLVM 工具链及 Bianbu、Armbian、Ubuntu、FreeBSD 等多款板级镜像；开发板支持矩阵更新 CanMV K230、Milk-V Mars、Banana Pi BPI-F3 的中英文测试报告；示例仓库新增 Milk-V Jupiter2 的 tiny-AES-c、HiFive Premier P550 的 ResNet50 与 BF16 GEMM/Zstd 示例，ROS 2 课程已移植至 SpacemiT K3 CoM260 Kit 第 33–35 章。
+- **基础 C 库与工具链**：glibc 持续调优 libmvec 向量例程（`hypotf`、`asinf` 在 MUSE-Pi 上分别达标量实现的 5.21 倍和 4.27 倍），并适配 Linux 上游 RVA23 探测接口；newlib 继续优化 gamma 族函数，重提 `strchrnul`、`strstr` v4 补丁。GCC 升级至 16.2.0 并新增 `make check-smoke` 安装后验证；Binutils 新增沁恒青稞 `Xwchc` 支持并修复链接松弛与反汇编问题；RISE-CI 推进补丁回归定位、测试基线与构建故障归并，P 扩展规范明确了 `xsat`/`xcsr` 拟议地址及特权访问控制方案。
+- **编译器与运行时**：LLVM 本期 5 项 PR 合入主线，新增 Worlds v0.1 实验性 MC 支持与多项 P 扩展代码生成优化，并上线 `llvm-k3-bench` 真机评测系统（覆盖 2,150 项用例，实测 PR #256802 在 SpacemiT K3 上令 TSVC/LinearDependence-dbl 提速 7.39%）；V8 继续以 RVC 压缩指令，AOT builtin 代码体积下降 4.66%；OpenJDK 围绕 RISC-V 后端推进 10 个 PR，Zvkned AES 加解密提升约 3.4–4.8 倍、C2 冗余 `vsetvli` 消除带来约 40% 微基准吞吐提升；Go 聚焦 1.28 bug 修复与 OGO proposal 更新。
+
+更多细节请见正文。新的一年，期待继续与各位开发者、贡献者一同打磨 RISC-V 开发体验，欢迎通过文末渠道参与社区共建。祝大家元旦快乐，万事如意！
 
 ## 基础开发环境
 
