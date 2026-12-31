@@ -115,6 +115,29 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 
 ### GCC
 
+- **GCC 版本升级**　工具链更新至 GCC 16.2.0 — [升级](https://github.com/riscv-collab/riscv-gnu-toolchain/pull/1894) · [构建调整](https://github.com/riscv-collab/riscv-gnu-toolchain/pull/1918)
+- **Profile 支持合入**　`--with-arch` 支持 `rva23u64_zacas` 等组合 — [PR #1869](https://github.com/riscv-collab/riscv-gnu-toolchain/pull/1869)
+
+- **安装后验证**　引入 `make check-smoke` 编译运行 C/C++ 小程序，补齐 musl、uClibc 和 picolibc 的安装后测试 — [PR #1920](https://github.com/riscv-collab/riscv-gnu-toolchain/pull/1920)
+
+- **构建系统评审**　反馈新版 Python 脚本的两处行为变化，空架构参数会回退到 `rv64gc`，`--with-abi=default` 不再自动推导 — [评审意见](https://github.com/riscv-collab/riscv-gnu-toolchain/pull/1921#issuecomment-8240853707)
+
+- **GCC 16 分支验证**　用 16.2.0 加回移补丁复测 `vsm3me.vv`，m1、m4 在默认优化和 `-O2` 下均通过 Spike 验证 — [复测记录](https://github.com/riscv-collab/riscv-gnu-toolchain/issues/1872#issuecomment-8153824649)
+
+- **Fortran 回归验证**　复现 RISE-CI 报告的间歇性失败，确认上游补丁能正确传递数组维数和元素大小，并向社区反馈 — [CI #452](https://github.com/riseproject-dev/gcc-postcommit-ci/issues/452) · [上游](https://www.mail-archive.com/gcc-patches@gcc.gnu.org/msg431899.html)
+
+### Binutils
+
+- **指令扩展支持**　部分沁恒青稞处理器新增 `Xwchc` 汇编与反汇编支持，`Xsmtvdotii` 恢复对 `Zve32x` 的隐式依赖 — [Xwchc](https://github.com/gnutools/binutils-gdb/commit/80842d0cf7b2812ca9ace24873b416e6dde50524) · [依赖修复](https://github.com/gnutools/binutils-gdb/commit/4dd7019f8af38da64c4be92853ed9e39c00c1b8d)
+- **链接与反汇编**　修复链接松弛处理绝对符号时的崩溃，避免反汇编器将 XCVsimd 保留编码识别为合法指令 — [链接器](https://github.com/gnutools/binutils-gdb/commit/4b7ac6d0e0488a18076acf0e91e007fa6e70287c) · [反汇编](https://github.com/gnutools/binutils-gdb/commit/d30eb833978f225011775d4d818268da11a1490d)
+
+### RISE-CI 与生态建设
+
+- **补丁回归定位**　逐个对比补丁叠加前后的测试结果，区分新增失败与已有失败，并向 Patchwork 回传整组结论 — [提交前 CI #925](https://github.com/riseproject-dev/gcc-precommit-ci/pull/925) · [工具链 CI #9](https://github.com/riseproject-dev/riscv-gnu-toolchain-ci/pull/9)
+- **测试基线**　仅选取构建和测试对比均成功完成的主线任务作为基线，按运行编号取回对应测试产物 — [基线筛选](https://github.com/riseproject-dev/gcc-postcommit-ci/pull/460) · [产物配对](https://github.com/riseproject-dev/gcc-precommit-ci/pull/873)
+- **构建故障归并**　将 5 个 Linux 构建中出现的同一编译器崩溃归为一项，保留各自日志并关联 GCC 问题单 — [实现](https://github.com/riseproject-dev/gcc-postcommit-ci/pull/469) · [实际报告 #472](https://github.com/riseproject-dev/gcc-postcommit-ci/issues/472)
+- **P 扩展规范**　在规范草案中明确 `xsat`、`xcsr` 拟议地址及 `Zicsr` 依赖，另提交特权级访问控制方案 — [地址](https://github.com/riscv/riscv-p-spec/pull/398) · [依赖](https://github.com/riscv/riscv-p-spec/pull/399) · [访问控制](https://github.com/riscv/riscv-isa-manual/pull/3686)
+
 ### LLVM
 
 本期 LLVM 进展包括 5 项已合并 PR 和 3 项 review 中的 PR。
