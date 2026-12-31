@@ -54,6 +54,55 @@
 ### LLVM
 
 ### V8
+本期亮点：
+继续基于RVC指令集优化代码生成，AOT builtin code size从 2375152 字节降低到 2264472 字节，减少了110680 字节，降幅达到 4.66%。
+
+本期提交并合入的patch：
+1. **[riscv] Compress c.srai/c.srli for the full RV64 shamt range**
+   [RISC-V] 在 RV64 全部移位量范围上对 c.srai / c.srli 做压缩优化 [CL9055684](https://chromium-review.googlesource.com/c/9055684)
+2. **[riscv] Compress commutative ALU ops when rd matches either source**
+   [RISC-V] 目标寄存器与任意源寄存器相同时，压缩可交换 ALU 运算 [CL9055304](https://chromium-review.googlesource.com/c/9055304)
+3. **[riscv] Skip redundant sext.w in Tst32 for non-negative immediate masks**
+   [RISC-V] 掩码为非负立即数时，在 Tst32 中省略冗余 sext.w [CL9035345](https://chromium-review.googlesource.com/c/9035345)
+4. **[riscv] Compress plain register jumps and returns to c.jr**
+   [RISC-V] 将普通寄存器跳转与返回指令压缩为 c.jr [CL8977366](https://chromium-review.googlesource.com/c/8977366)
+5. **[riscv][wasmfx] Pass effect handler slice to resume_wasmfx_stack**
+   [RISC-V][WasmFX] 将效果处理器切片传递给 resume_wasmfx_stack [CL8999082](https://chromium-review.googlesource.com/c/8999082)
+
+本期审阅并合入的patch：
+1. **[riscv][sim] Move memory-check failure paths out of line**
+   [RISC-V][模拟器] 将内存检查失败分支改为离线处理 [CL8971627](https://chromium-review.googlesource.com/c/8971627)
+2. **[riscv][sim] Inline the instruction decoders into the dispatch loop**
+   [RISC-V][模拟器] 将指令解码器内联到分发循环 [CL8971372](https://chromium-review.googlesource.com/c/8971372)
+3. **[riscv] Decompress tagged values with add.uw**
+   [RISC-V] 使用 add.uw 解压缩标记值 [CL8975564](https://chromium-review.googlesource.com/c/8975564)
+4. **[riscv][turbofan] Load only the upper half of an untagged Smi field**
+   [RISC-V][Turbofan] 无标记 Smi 字段仅加载高半部分 [CL8994918](https://chromium-review.googlesource.com/c/8994918)
+5. **[riscv] Emit the false-label jump after 32-bit overflow branches**
+   [RISC-V] 在 32 位溢出分支后生成假标签跳转 [CL9021371](https://chromium-review.googlesource.com/c/9021371)
+6. **[riscv][turbofan] Fold zero extensions into add.uw and sh[123]add.uw**
+   [RISC-V][Turbofan] 将零扩展合并进 add.uw 与 sh[123]add.uw [CL8978887](https://chromium-review.googlesource.com/c/8978887)
+7. **[riscv][sim] Read the zero register without a special case**
+   [RISC-V][模拟器] 读取零寄存器，不再单独特殊判断 [CL9006307](https://chromium-review.googlesource.com/c/9006307)
+8. **[riscv][turbofan] Branch on a 64-bit compare with zero without a li**
+   [RISC-V][Turbofan] 64 位与零比较分支，省去 li 指令 [CL9000286](https://chromium-review.googlesource.com/c/9000286)
+9. **[riscv][sim] Test for invalid FP operations only on a NaN result**
+   [RISC-V][模拟器] 仅在结果为 NaN 时校验非法浮点操作 [CL9013635](https://chromium-review.googlesource.com/c/9013635)
+10. **[riscv][sim] Tell the compiler that the fast loop does not trace**
+    [RISC-V][模拟器] 告知编译器快速循环不做 trace 追踪 [CL9048512](https://chromium-review.googlesource.com/c/9048512)
+11. **[riscv][turbofan] Elide sign extensions of sign-extended values**
+    [RISC-V][Turbofan] 对已经符号扩展的值省略重复符号扩展 [CL8974829](https://chromium-review.googlesource.com/c/8974829)
+12. **[riscv][sim] Test the instruction size once per instruction**
+    [RISC-V][模拟器] 每条指令只做一次指令长度判断 [CL9048511](https://chromium-review.googlesource.com/c/9048511)
+13. **[riscv][sim] Dispatch 32-bit instructions on their major opcode**
+    [RISC-V][模拟器] 依据主操作码分发 32 位指令 [CL9050904](https://chromium-review.googlesource.com/c/9050904)
+14. **[riscv][sim] Reset vill_ignore only for vector instructions**
+    [RISC-V][模拟器] 仅在向量指令时重置 vill_ignore [CL9050902](https://chromium-review.googlesource.com/c/9050902)
+15. **[riscv][sim] Compute the address of a store once**
+    [RISC-V][模拟器] 存储地址只计算一次 [CL9043954](https://chromium-review.googlesource.com/c/9043954)
+16. **[maglev] Inline Math.clz32**
+    [Maglev] 内联 Math.clz32 [CL6469911](https://chromium-review.googlesource.com/c/6469911)
+
 
 ### OpenJDK
 
