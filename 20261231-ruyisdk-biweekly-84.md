@@ -117,6 +117,52 @@ RuyiSDK 软件的打包与分发工作：目前您可以直接在 GitHub 上查�
 
 ### LLVM
 
+本期 LLVM 进展包括 5 项已合并 PR 和 3 项 review 中的 PR。
+
+#### 通用优化与 RISC-V 扩展支持
+
+- [LoopPeel] Fix estimated trip count updates when peeling a loop multiple times
+  https://github.com/llvm/llvm-project/pull/257177
+  修正多次循环剥离时的估计迭代次数更新，仅扣除本次剥离的迭代次数并将结果下限限制为零，避免重复扣除历史剥离次数。已合并
+- [RISCV] Experimentally support worlds extensions
+  https://github.com/llvm/llvm-project/pull/254427
+  新增 Worlds v0.1 草案的实验性 MC 支持，涵盖 `Smwid`、`Smlwid`、`Smlwidlist`、`Smwiddeleg` 和 `Sswid` 扩展，补充特性依赖及相关 CSR 的汇编、反汇编支持。已合并
+
+#### P 扩展代码生成
+
+- [RISCV][P-ext] Select PSABS for umin(X, ssubsat(0, X))
+  https://github.com/llvm/llvm-project/pull/255110
+  当饱和取负结果仅有一个使用者时，将 `umin(X, ssubsat(0, X))` 合并为单条饱和绝对值指令 `PSABS`，替代 `PSSUB` 与 `PMINU` 的组合。已合并
+- [RISCV][P-ext] Remove unnecessary shift amout masks
+  https://github.com/llvm/llvm-project/pull/255676
+  利用相关 P 扩展移位指令仅读取 `rs2[7:0]` 的语义，移除不影响低 8 位的冗余移位量掩码，减少生成的指令。已合并
+- [RISCV][P-ext] Fold packed shifts with out-of-range constant shift amounts
+  https://github.com/llvm/llvm-project/pull/256928
+  对 `PSLL`、`PSRL`、`PSRA` 按规范取常量移位量的低 5 位，将超出元素位宽的逻辑移位折叠为零，并将算术右移量限制为元素位宽减一，以便选择立即数形式。已合并
+- [RISCV][P-ext] Select predsum for vecreduce_add
+  https://github.com/llvm/llvm-project/pull/256219
+  为向量加法规约选择 `predsum`，将归约结果的后续加法并入累加器操作数，并完善 RV64 上 `v4i8`、`v2i16` 零扩宽的匹配，使其选择 `PACK` 或 `PPAIREO.W`。正在 review
+
+#### llvm-k3-bench 真机评测与 RVV 优化
+
+`llvm-k3-bench` 真机评测系统支持通过 PR、分支或 commit SHA 发起评测，在 SpacemiT K3 上原生构建基线与待测 Clang。系统覆盖 2,150 项 llvm-test-suite 用例，通过 ELF 差分筛选代码实际变化的程序进行计时，并结合周期、动态指令数及 `.text` 体积进行统计检验和可视化诊断。
+
+- [RISCV] Fold insert_vector_elt of slide-by-1 shuffle into v(f)slide1{up,down}
+  https://github.com/llvm/llvm-project/pull/256802
+  将定长向量的单元素滑动重排与首尾位置的标量插入合并，选择单条 `vslide1up/down` 或 `vfslide1up/down` 指令，精简 RVV 代码生成。正在 review
+
+以 PR #256802 为验证实例，在 SpacemiT K3（X100）上使用 `-O3 -march=rva23u64` 运行 llvm-test-suite，`TSVC/LinearDependence-dbl` 和 `TSVC/LinearDependence-flt` 的性能分别提升 7.39% 和 3.95%，动态指令数分别减少 6.61% 和 8.64%。
+
+![k3bench 在 K3-12 实机 generic/rvv 配置下对 PR #256802 的诊断结果，上图为运行性能变化，下图为动态指令数变化。](images/biweekly-84/llvm-k3-bench-pr256802-diagnostics.png)
+
+*图：PR #256802 的 K3 实机评测结果。蓝色表示提速或指令数减少，灰色表示噪声范围内的变化。*
+
+#### Clang 正确性修复
+
+- [Clang][Sema] Consider array_filler in Sema::canThrow()
+  https://github.com/llvm/llvm-project/pull/253598
+  将补齐数组尾部未显式初始化元素的 `array_filler` 表达式纳入异常分析，修正 `noexcept`、`__is_nothrow_constructible`、C++20 复合 `noexcept` 要求及隐式异常规格的判定。正在 review
+
 ### V8
 本期亮点：
 继续基于RVC指令集优化代码生成，AOT builtin code size从 2375152 字节降低到 2264472 字节，减少了110680 字节，降幅达到 4.66%。
