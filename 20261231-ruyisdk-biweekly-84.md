@@ -29,7 +29,7 @@ RuyiSDK 1.0 已于 2026 年 12 月 26 日发布，对应的包管理器版本也
 
 [@weilinfox]: https://github.com/weilinfox
 
-以 RuyiSDK IDE 为例，您用 0.56.x 版本的 ruyi 通过 `ruyi install ruyisdk-ide` 成功将其安装后，将可以从桌面环境方便访问它了。在 GNOME 桌面环境下的展示效果如：
+以 RuyiSDK IDE 为例，您用 1.0.0 版本的 ruyi 通过 `ruyi install ruyisdk-ide` 成功将其安装后，将可以从桌面环境方便访问它了。在 GNOME 桌面环境下的展示效果如：
 
 ![GNOME 启动器中的 RuyiSDK IDE](images/biweekly-83/ruyisdk-ide-in-desktop-launcher-menu.webp)
 
